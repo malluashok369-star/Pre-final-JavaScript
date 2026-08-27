@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ToDo List</title>
+    </head>
+
+    <body>
+
+            <input type = "text" placeholder = "Enter  YOur Plan" >
+
+            <button> Add </button>
+
+            <ol></ol>
+
+            <script>
+
+                let input = document.querySelector ("input")
+                let button = document.querySelector ("button")
+                let ol = document.querySelector ("ol")
+
+                button.addEventListener ("click", ()=>{
+
+                    let inputval = input.value
+
+                    let li = document.createElement("li")
+
+                    li.innerText = inputval
+                    
+                    ol.append(li)
+
+                    let deleteButton = document.createElement("button");
+
+                    deleteButton.innerText = "Delete";
+
+                    deleteButton.addEventListener("click", function () {
+                        li.remove();
+
+                    });
+
+                     li.append(deleteButton);
+
+                    input.value = ""
+
+                })
+            
+            </script>
+    </body>
+</html>
